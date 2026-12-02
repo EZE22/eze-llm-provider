@@ -13,3 +13,5 @@ Builds pin a Git tag, so every release gets a tag that matches its version here.
 - Pre-commit hook running Ruff and mypy before each commit (MY-94)
 - Dependabot weekly updates for Python packages and GitHub Actions (MY-94)
 - Decision note 0001 for using uv (MY-94)
+- Types for messages, tool definitions, tool calls, chat results and embed results, with usage on every result (MY-95)
+- ProviderError with ProviderTimeout, ProviderUnavailable and ProviderResponseError, each marked retryable or not (MY-95)

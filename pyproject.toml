@@ -11,8 +11,10 @@ license = "MIT"
 requires-python = ">=3.12,<3.13"   # Pinned to 3.12 so the package and every build match.
 
 # Runtime dependencies: what builds get when they install this package.
-# Empty for now. Each later PR adds only what its step needs (pydantic, httpx).
-dependencies = []
+# Each PR adds only what its step needs. pydantic validates every type at the boundary.
+dependencies = [
+    "pydantic>=2.14.4",
+]
 
 # Dev dependencies: tools for checking and testing, never installed by builds.
 # Version ranges live here; the exact versions are pinned in uv.lock.
