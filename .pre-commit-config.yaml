@@ -1,0 +1,32 @@
+# .pre-commit-config.yaml
+# Checks that run automatically every time you commit.
+# If any check fails, the commit stops so you can fix it first.
+#
+# Each hook calls the tool through "uv run", so it uses the exact
+# versions pinned in uv.lock. Laptop, hook and CI always agree.
+
+repos:
+  - repo: local
+    hooks:
+      # Lint: finds bugs and style problems, and fixes the simple ones.
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+
+      # Format: rewrites code into one consistent style.
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
+
+      # Types: checks the whole project, not just changed files,
+      # because a change in one file can break types in another.
+      - id: mypy
+        name: mypy
+        entry: uv run mypy
+        language: system
+        types: [python]
+        pass_filenames: false
