@@ -1,2 +1,4 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Store every text file with LF line endings, on every machine.
+# Without eol=lf, Windows checkouts convert to CRLF and tools that write
+# LF files cause line-ending warnings in GitHub Desktop.
+* text=auto eol=lf

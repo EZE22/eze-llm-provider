@@ -1,0 +1,58 @@
+# .github/workflows/ci.yml
+# CI: runs every check on every pull request and every push to main.
+# No Ollama and no API keys needed: tests use a fake HTTP transport and a fake provider.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Least privilege: this job only needs to read the code.
+permissions:
+  contents: read
+
+# If you push again while a run is going, cancel the old run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    # This job name, "checks", is what we mark as required on main.
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Install uv and Python 3.12
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+
+      # --locked fails if uv.lock is out of date with pyproject.toml,
+      # so CI always installs exactly the pinned versions.
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Format check
+        run: uv run ruff format --check .
+
+      - name: Type check
+        run: uv run mypy
+
+      # Coverage floor comes from pytest.ini.
+      - name: Tests
+        run: uv run pytest
+
+      # Flags installed packages with known security issues.
+      # --skip-editable skips our own package, which is not on PyPI.
+      - name: Security audit
+        run: uv run pip-audit --skip-editable
