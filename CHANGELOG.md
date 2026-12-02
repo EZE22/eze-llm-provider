@@ -15,3 +15,5 @@ Builds pin a Git tag, so every release gets a tag that matches its version here.
 - Decision note 0001 for using uv (MY-94)
 - Types for messages, tool definitions, tool calls, chat results and embed results, with usage on every result (MY-95)
 - ProviderError with ProviderTimeout, ProviderUnavailable and ProviderResponseError, each marked retryable or not (MY-95)
+- LLMProvider interface (Strategy pattern) with async chat and embed (MY-96)
+- FakeProvider with scripted replies and errors and a call log, for every build's tests (MY-96)
